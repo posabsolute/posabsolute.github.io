@@ -19,37 +19,33 @@ I spent most of a Sunday trying to get Opus 4.8 to draw the rooms in Zork. This 
 
 ![Opus 4.8, June 28](/assets/images/zork/house-opus.png)
 
-Three days later I opened the same project in Claude Code and asked Anthropic's Fable 5 model to redo the graphics. This is the [first version I committed](https://github.com/posabsolute/zork-ui/blob/7938ff21e9d4821bc6fcb4b61c0fafa0a2a3f5d1/src/ui/roomScenes.ts#L620-L628).
+Three days later I opened the same project in Claude Code and asked Anthropic's Fable 5 model to redo the graphics. Here's the [first version of the house I committed with Fable](https://github.com/posabsolute/zork-ui/blob/7938ff21e9d4821bc6fcb4b61c0fafa0a2a3f5d1/src/ui/roomScenes.ts#L620-L628).
 
 ![Fable 5, July 1](/assets/images/zork/house-fable.png)
 
 I find the difference quite extraordinary. Both models wrote TypeScript functions that draw on an HTML canvas. The two screenshots above were rendered at 768 × 345 with the same animation time.
 
-Opus had already done a pretty good job of getting the original Zork I running in the browser with [ifvms](https://github.com/curiousdannii/ifvms.js), a JavaScript implementation of Infocom's Z-machine. The interface reads the interpreter's memory and the text Zork prints after each command to keep the graphics and the map in sync with the game.
-
-I could get Opus to change the lighting, move the mailbox or fix a reflection. I had very little interest in having that discussion for each of the 110 rooms in Zork.
-
 You can [play Zork in your browser](https://zork.arobase.co). The [source code](https://github.com/posabsolute/zork-ui) and the [pixel art skill we wrote with Fable](https://github.com/posabsolute/zork-ui/blob/8660ad714a02bc9049cbe92727321238f41af9b2/.claude/skills/retro-pixel-scene/SKILL.md) are on GitHub.
 
 ### The Opus day
 
-My original idea was to generate the rooms in Three.js using the exits and objects defined in [Zork's source code](https://github.com/historicalsource/zork1). By noon on June 28, Opus had a wireframe version of Zork running in the browser. That afternoon we rebuilt the white house in solid 3D, right down to the slightly open kitchen window at the back. By supper time we'd given up on 3D for the house and somehow I had a [cyberpunk version of Zork](https://github.com/posabsolute/zork-ui/commit/0f7432ecf55c79c49a798a7570e2c1b4ea664efb), complete with a neon mailbox.
+To be fair to Opus, by noon on Sunday it had the original Zork I running in the browser with [ifvms](https://github.com/curiousdannii/ifvms.js), a JavaScript implementation of Infocom's Z-machine. I'm still using the code it wrote that morning to figure out which room you're in. The interface reads the interpreter's memory and the text Zork prints after each command to keep the graphics and the map in sync with the game.
 
-Every one of those passes was competent. The hidden-surface removal worked. The neon glow was a perfectly good neon glow. And every one of them looked like a kid's drawing. That is the phrase I used at the time, and I stand by it.
+My original idea was to generate all 110 rooms in Three.js using the exits and objects defined in [Zork's source code](https://github.com/historicalsource/zork1). I could then spend some time on a few of the more interesting ones.
 
-I didn't keep screenshots of the neon era. The commit log is the only witness. This turned out to be a mistake for writing this post, and it tells you something about how confident I was that any of it would survive.
+This worked quite well if you didn't particularly care what the rooms looked like.
 
-Well, after a full day of it I had learned enough. I stopped iterating on the art direction. I had better things to do with my time.
-
-To be fair to Opus: everything structural it built that day is still in the shipping product. The Z-machine integration, the room resolution, the command interception. That work was solid and none of it was thrown away. What it could not do was know what a 90s game screen looked like, or why. It executed every instruction and had no opinion of its own. Every increment of visual quality came out of my pocket: I squinted, I explained, it redrew. I was the taste and I was the QA, and that does not scale past about ten rooms.
+We went from wireframes to solid 3D and eventually settled on the 2D version you see in the first screenshot. By supper time I was still fiddling with the lighting in West of House, the very first room in the game. Opus had done pretty much everything I asked it to do and I still thought the house looked like a kid's drawing.
 
 ### The Fable pass
 
-A few days later I pointed Fable at the same repo and told it to redo everything.
+We'd already written a [Claude Code skill with Opus](https://github.com/posabsolute/zork-ui/blob/53c6005eb129f92eeefc5dbcd9c32704e07c86fb/.claude/skills/retro-2d-scene/SKILL.md#L12-L26) to keep the rooms visually consistent. One of the rules was to draw each glowing outline twice, once for the halo and once for the bright line in the centre.
 
-The first thing it did was not draw. It wrote down the craft: a rules file naming Daggerfall and SCUMM as the reference era and Mark Ferrari's dithered landscapes as the standard. A 256-pixel offscreen buffer upscaled hard with smoothing off, ordered Bayer dithering, hue-shifted color ramps, selective outlining. Plus an anti-pattern list that read like a post-mortem of the Opus day: no glowing vector outlines, no flat silhouettes, no soft blur pretending to be glow.
+One of the first instructions in [Fable's version](https://github.com/posabsolute/zork-ui/blob/7938ff21e9d4821bc6fcb4b61c0fafa0a2a3f5d1/.claude/skills/retro-pixel-scene/SKILL.md#L18-L39) was to stop doing that.
 
-Then it redid all 110 rooms, one at a time, and screenshot-verified every single one before calling it done, including both states of every interactive element, because the world in this thing reacts. Open the mailbox and the little door swings up. Kill the troll and the hall clears. Press the wrong button in the maintenance room and a pipe bursts, the water rising in the art turn by turn, exactly as fast as the game says it is:
+Fable put together a fairly extensive guide to drawing pixel art, referencing Daggerfall, the old LucasArts adventure games and Mark Ferrari's landscapes. If you look at the glow around the moon in the second screenshot, you can see the individual pixels. Fable drew the scene on a 256-pixel-wide offscreen canvas, used ordered dithering for the lighting and scaled it up with image smoothing turned off.
+
+Fable used the skill to redraw all 110 rooms and checked the results with screenshots. For the maintenance room alone, you have to account for the fact that pressing the wrong button bursts a pipe. As you waste turns figuring out what to do about it, the water rises in the drawing along with the water level Zork reports.
 
 ![](https://github.com/posabsolute/zork-ui/raw/main/docs/screenshots/maintenance-flood.png)
 
@@ -65,7 +61,7 @@ When I asked, offhand, whether anything was worth refactoring, it split a 4,000-
 
 Not speed. Not fewer syntax errors; neither model really makes those anymore. Three things, in order of importance:
 
-**Taste.** Fable knew what good looked like before drawing, and could name where the standard came from. Knowing Mark Ferrari is not trivia. It is the difference between "make it retro" producing neon glow and "make it retro" producing ordered dither. You cannot review your way out of a model that does not know what it is aiming at.
+**Taste.** I could tell Opus what I didn't like about the house. I would have had a much harder time explaining how Mark Ferrari drew his landscapes. Fable knew enough about the technique to write a guide I could use for the other 109 rooms.
 
 **A verification reflex.** Verification is damn important. If the model proves its own work (a screenshot, a hash comparison, an equivalence corpus, a probe against production), you read evidence instead of hunting bugs, and you can hand over larger pieces. With Opus, checking was my job. With Fable, my job was reading the proof. This is the right way of doing things, like reviewing a diff that arrives with its tests already written and run.
 
