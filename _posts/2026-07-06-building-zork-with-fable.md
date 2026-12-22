@@ -5,9 +5,11 @@ title: "Rebuilding Zork's world with Claude: A Fable Tale"
 
 In 1980, this was your view of the white house in Zork I.
 
-> West of House<br>
-> You are standing in an open field west of a white house, with a boarded front door.<br>
-> There is a small mailbox here.
+<pre class="zork-terminal"><strong>West of House</strong>
+You are standing in an open field west of a white house, with a boarded front door.
+There is a small mailbox here.
+
+&gt;</pre>
 
 Zork is a text adventure. You type `open mailbox`, the game tells you there's a leaflet inside, you read it and eventually you try to figure out how to get into the house.
 
@@ -31,7 +33,7 @@ You can [play Zork in your browser](https://zork.arobase.co). The [source code](
 
 ### The Opus day
 
-The commit log from June 28 is the record. Project scaffold at 9:43. A vector-wireframe 3D viewport by noon. "Region-specific vector set-dressing (Another World style)" at 12:00. "Real 3D with hidden-surface removal" at 15:12. By evening it had pivoted again: "2D canvas room scenes; West of House as cyberpunk neon".
+My original idea was to generate the rooms in Three.js using the exits and objects defined in [Zork's source code](https://github.com/historicalsource/zork1). By noon on June 28, Opus had a wireframe version of Zork running in the browser. That afternoon we rebuilt the white house in solid 3D, right down to the slightly open kitchen window at the back. By supper time we'd given up on 3D for the house and somehow I had a [cyberpunk version of Zork](https://github.com/posabsolute/zork-ui/commit/0f7432ecf55c79c49a798a7570e2c1b4ea664efb), complete with a neon mailbox.
 
 Every one of those passes was competent. The hidden-surface removal worked. The neon glow was a perfectly good neon glow. And every one of them looked like a kid's drawing. That is the phrase I used at the time, and I stand by it.
 
